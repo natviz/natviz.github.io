@@ -1,0 +1,168 @@
+{
+  "id": "skalistyy-utes",
+  "title": "Панорама проекта",
+  "project": "Скалистый утес",
+  "thumb": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Превью.jpg",
+  "entry": "koridor",
+  "rooms": [
+    {
+      "id": "detskaya",
+      "title": "Детская",
+      "src": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Детская.jpg",
+      "thumb": "assets/panoramas/Панорама Скалистый утес/Превью. Детская.jpg",
+      "yaw": 2.845,
+      "pitch": 0.05
+    },
+    {
+      "id": "koridor",
+      "title": "Коридор",
+      "src": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Коридор.jpg",
+      "thumb": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Превью.jpg",
+      "yaw": 0.2,
+      "pitch": 0
+    },
+    {
+      "id": "sankuzel",
+      "title": "Малый санузел",
+      "src": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Малый сан.узел.jpg",
+      "thumb": "assets/panoramas/Панорама Скалистый утес/Превью Сан.узел.jpg",
+      "yaw": 0.2,
+      "pitch": 0
+    },
+    {
+      "id": "vanna",
+      "title": "Ванная комната",
+      "src": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Ванная.jpg",
+      "yaw": 0,
+      "pitch": 0
+    },
+    {
+      "id": "spalnya",
+      "title": "Спальня",
+      "src": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Спальня.jpg",
+      "yaw": 0,
+      "pitch": 0
+    },
+    {
+      "id": "kitchen",
+      "title": "Кухня-гостиная",
+      "src": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Кухня.jpg",
+      "yaw": 0,
+      "pitch": 0
+    },
+    {
+      "id": "balkon",
+      "title": "Балкон",
+      "src": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Балкон.jpg",
+      "yaw": 0,
+      "pitch": 0
+    },
+    {
+      "id": "garderob",
+      "title": "Гардероб",
+      "src": "assets/panoramas/Панорама Скалистый утес/Скалистый утес. Гардероб.jpg",
+      "yaw": 0,
+      "pitch": 0
+    }
+  ],
+  "links": [
+    {
+      "from": "detskaya",
+      "to": "koridor",
+      "label": "Коридор",
+      "yaw": 2.845,
+      "pitch": -0.258
+    },
+    {
+      "from": "sankuzel",
+      "to": "koridor",
+      "label": "Коридор",
+      "yaw": 2.831,
+      "pitch": -0.55
+    },
+    {
+      "from": "koridor",
+      "to": "kitchen",
+      "label": "Кухня-гостиная",
+      "yaw": 2.88,
+      "pitch": 0
+    },
+    {
+      "from": "koridor",
+      "to": "sankuzel",
+      "label": "Малый санузел",
+      "yaw": -2.849,
+      "pitch": -0.339
+    },
+    {
+      "from": "koridor",
+      "to": "vanna",
+      "label": "Ванная комната",
+      "yaw": -0.96,
+      "pitch": 0
+    },
+    {
+      "from": "vanna",
+      "to": "koridor",
+      "label": "Коридор",
+      "yaw": -2.98,
+      "pitch": 0
+    },
+    {
+      "from": "koridor",
+      "to": "detskaya",
+      "label": "Детская",
+      "yaw": 0.045,
+      "pitch": -0.28
+    },
+    {
+      "from": "koridor",
+      "to": "spalnya",
+      "label": "Спальня",
+      "yaw": 0.404,
+      "pitch": -0.3
+    },
+    {
+      "from": "spalnya",
+      "to": "koridor",
+      "label": "Коридор",
+      "yaw": -2.73,
+      "pitch": 0
+    },
+    {
+      "from": "kitchen",
+      "to": "koridor",
+      "label": "Коридор",
+      "yaw": 0.31,
+      "pitch": 0
+    },
+    {
+      "from": "kitchen",
+      "to": "balkon",
+      "label": "Балкон",
+      "yaw": 3.1416,
+      "pitch": 0
+    },
+    {
+      "from": "balkon",
+      "to": "kitchen",
+      "label": "Кухня-гостиная",
+      "yaw": -0.07,
+      "pitch": 0
+    },
+    {
+      "from": "koridor",
+      "to": "garderob",
+      "label": "Гардероб",
+      "yaw": 0.83,
+      "pitch": 0
+    },
+    {
+      "from": "garderob",
+      "to": "koridor",
+      "label": "Коридор",
+      "yaw": -1.17,
+      "pitch": 0
+    }
+  ]
+}

@@ -127,30 +127,58 @@ function parseProjectCity(title) {
 }
 
 function collectProjects() {
-  const projects = [];
-  document.querySelectorAll("#portfolio .project-group .project-card").forEach((card) => {
-    const href = card.getAttribute("href") || "";
-    const titleEl = card.querySelector(".project-card__title");
-    const imgEl = card.querySelector(".project-card__cover img");
-    const title = titleEl ? titleEl.textContent.trim() : "";
+  const list = [];
+
+  const pushProject = function (href, title, img) {
+    title = (title || "").trim();
     const area = parseProjectArea(title);
+    if (!area) return;
     const city = parseProjectCity(title);
     const pos = CITY_POS[city];
-    if (!area) return;
-    projects.push({
-        id: href,
-        pop: href,
-        href: href,
-        title,
-        city,
-        type: area ? area + " м²" : "",
-        img: imgEl ? imgEl.getAttribute("src") : "",
-        area,
-        x: pos ? pos.x : null,
-        y: pos ? pos.y : null
-      });
+    list.push({
+      id: href,
+      pop: href,
+      href: href || "",
+      title: title,
+      city: city,
+      type: area + " м²",
+      img: img || "",
+      area: area,
+      x: pos ? pos.x : null,
+      y: pos ? pos.y : null
+    });
+  };
+
+  // Основной источник — данные, отданные генератором (#mapData).
+  // В статистику «География проектов» попадают все проекты, выполненные Натальей,
+  // включая проекты из раздела «Проекты». Исключаются только проекты
+  // будущего «Портфолио Марии» — их не должно быть в этом списке.
+  const dataEl = document.getElementById("mapData");
+  if (dataEl) {
+    try {
+      const items = JSON.parse(dataEl.textContent);
+      if (Array.isArray(items)) {
+        items.forEach(function (it) {
+          pushProject(it.href || "", it.title || "", it.img || "");
+        });
+        return list;
+      }
+    } catch (e) {
+      /* при ошибке разбора — fallback на DOM ниже */
+    }
+  }
+
+  // Запасной путь: сбор карточек прямо из DOM
+  document.querySelectorAll("#portfolio .project-group .project-card").forEach((card) => {
+    const titleEl = card.querySelector(".project-card__title");
+    const imgEl = card.querySelector(".project-card__cover img");
+    pushProject(
+      card.getAttribute("href") || "",
+      titleEl ? titleEl.textContent : "",
+      imgEl ? imgEl.getAttribute("src") : ""
+    );
   });
-  return projects;
+  return list;
 }
 
 const PROJECTS = collectProjects();
@@ -1225,17 +1253,14 @@ setMapData();
       return;
     }
     if (!dragState) return;
-    const s = 0.12;
+    // Обе оси независимы: без захвата оси, иначе при наклонном движении
+    // pitch скачком возвращался к исходному значению.
+    const k = 0.0016;
     const dx = e.clientX - dragState.sx;
     const dy = e.clientY - dragState.sy;
-    if (Math.abs(dx) >= Math.abs(dy)) {
-      yaw = dragState.y0 - dx * s * 0.01;
-      pitch = dragState.p0;
-    } else {
-      pitch = dragState.p0 - dy * s * 0.01;
-      yaw = dragState.y0;
-    }
-    const lim = 85 * Math.PI / 180;
+    yaw = dragState.y0 - dx * k;
+    pitch = dragState.p0 - dy * k;
+    const lim = 80 * Math.PI / 180;
     pitch = Math.max(-lim, Math.min(lim, pitch));
     try { e.preventDefault(); } catch (err) {}
   }
@@ -1269,11 +1294,16 @@ setMapData();
   program = buildProgram();
   sphereVerts = buildSphere();
   if (!program) {
+    console.warn("[pano] не удалось собрать шейдер — панорамы отключены");
     document.querySelectorAll(".pano-card").forEach(function (c) { c.style.display = "none"; });
     return;
   }
 
   if (hint) { hint.setAttribute("aria-hidden", "false"); }
+
+  /* Мост между вьюером и модулем тура: модуль кладёт сюда данные тура
+     и обработчик входа, карточки читают их отсюда. */
+  const tourBridge = { data: null, start: null };
 
   function bindCard(card) {
     card.addEventListener("click", function (e) {
@@ -1282,11 +1312,19 @@ setMapData();
       }
       const src = card.getAttribute("data-pano") || "";
       const title = card.getAttribute("data-pano-title") || "";
+      // если этот проект описан в tour.json — открываем тур целиком,
+      // иначе показываем одиночную панораму
+      const t = tourBridge.data;
+      if (t && tourBridge.start && t.rooms.some((r) => r.src === src)) {
+        const room = t.rooms.find((r) => r.src === src);
+        tourBridge.start(room ? room.id : t.entry);
+        return;
+      }
       if (src) openViewer(src, title);
     });
   }
 
-  function appendCard(src, thumb, title) {
+  function appendCard(src, thumb, title, meta) {
     const grid = document.getElementById("panoGrid");
     if (!grid) return;
     const card = document.createElement("article");
@@ -1297,6 +1335,7 @@ setMapData();
       '<div class="pano-card__media">' +
       '<img src="' + thumb + '" alt="Панорама 360° — ' + title + '" loading="lazy">' +
       '<span class="pano-card__badge">360°</span>' +
+      (meta ? '<span class="pano-card__rooms">' + meta + '</span>' : '') +
       '<div class="pano-card__play" aria-hidden="true">' +
       '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5a1 1 0 0 1 1.54-.84l9 6a1 1 0 0 1 0 1.68l-9 6A1 1 0 0 1 8 17.5v-12z"/></svg>' +
       '</div>' +
@@ -1308,6 +1347,26 @@ setMapData();
     card.querySelector(".pano-card__title").textContent = title;
     grid.appendChild(card);
     bindCard(card);
+  }
+
+  /* Строим карточки из tour.json — одна карточка на проект.
+     Если тура нет, откатываемся на старый list.json. */
+  function buildCardsFromTour() {
+    const t = tourBridge.data;
+    if (!t) return false;
+    const grid = document.getElementById("panoGrid");
+    if (!grid) return true;
+    const entry = t.rooms.find((r) => r.id === t.entry) || t.rooms[0];
+    if (!entry) return false;
+    grid.innerHTML = "";
+    const n = t.rooms.length;
+    appendCard(
+      entry.src,
+      t.thumb || entry.thumb || entry.src,
+      t.title || "Панорама проекта",
+      n > 1 ? n + " помещения" : ""
+    );
+    return true;
   }
 
   function buildCardsFromList() {
@@ -1333,7 +1392,8 @@ setMapData();
       });
   }
 
-  buildCardsFromList();
+  /* Карточки строит модуль тура: он сначала пробует tour.json (одна карточка
+     на проект), и только если тура нет — откатывается на list.json. */
 
   closeBtn.addEventListener("click", closeViewer);
   if (resetBtn) {
@@ -1355,4 +1415,323 @@ setMapData();
   window.addEventListener("resize", function () {
     if (active) resize();
   });
+
+  /* ================================================================
+     Тур 360°: переходы между панорамами по стрелкам на дверях
+     Данные: assets/panoramas/tour.json (комнаты + граф связей).
+     Углы yaw/pitch в радианах: yaw — азимут, pitch — наклон.
+     ================================================================ */
+  (function tourModule() {
+    const TOUR_URL = "assets/panoramas/tour.json";
+    function dbg() { /* отладка выключена */ }
+    let tour = null;          // { entry, rooms:[], links:[] }
+    let tourRoom = null;      // текущая комната (объект)
+    let tourBusy = false;     // идёт переход
+    let hotspotsLayer = null; // контейнер для стрелок
+    let calibOn = false;      // включён ли режим калибровки дверей
+
+    const roomById = (id) => (tour ? tour.rooms.find((r) => r.id === id) : null);
+    const linksFrom = (id) => (tour ? tour.links.filter((l) => l.from === id) : []);
+
+    function ensureLayer() {
+      if (hotspotsLayer) return hotspotsLayer;
+      hotspotsLayer = document.createElement("div");
+      hotspotsLayer.className = "pano-tour__dock";
+      viewer.appendChild(hotspotsLayer);
+      return hotspotsLayer;
+    }
+
+    function renderHotspots() {
+      if (!tour || !tourRoom) {
+        // обычный просмотр: не трогаем слой, чтобы не стирать метку калибровки
+        if (hotspotsLayer && !calibOn) hotspotsLayer.innerHTML = "";
+        return;
+      }
+      const layer = ensureLayer();
+      const links = linksFrom(tourRoom.id);
+      const keepMark = calibOn && layer.querySelector(".pano-calib__mark");
+
+      // Панель переходов статична: не двигается при вращении.
+      // Чтобы было видно, за какой дверью какая комната, рядом рисуем
+      // компас: двери расставлены по окружности в порядке их реальных
+      // углов, стрелка показывает, куда мы смотрим сейчас.
+      const sig = tourRoom.id + "|" + links.map((l) => l.to + "@" + l.yaw + "," + l.pitch).join("|");
+      if (layer.dataset.sig !== sig) {
+        layer.dataset.sig = sig;
+        layer.innerHTML = "";
+        layer.className = "pano-tour__dock";
+
+        // --- компас по двери ---
+        const compass = document.createElement("div");
+        compass.className = "pano-tour__compass";
+        compass.setAttribute("role", "img");
+        const cap = document.createElement("span");
+        cap.className = "pano-tour__caption";
+        cap.textContent = "Компас";
+        compass.appendChild(cap);
+        const arc = document.createElement("span");
+        arc.className = "pano-tour__arc";
+        compass.appendChild(arc);
+        links.forEach((link, i) => {
+          const room = roomById(link.to);
+          if (!room) return;
+          // позиция на дуге: yaw переводим в 0..360 и раскладываем по дуге
+          const deg = Number(((link.yaw * 180 / Math.PI) % 360 + 360) % 360).toFixed(1);
+          const dot = document.createElement("span");
+          dot.className = "pano-tour__dot" + (room.src ? "" : " pano-tour__dot--off");
+          dot.dataset.to = link.to;
+          dot.textContent = String(i + 1);
+          // -90deg — начало дуги сверху, дуга идёт по часовой
+          dot.style.transform = "rotate(" + (deg - 90).toFixed(1) + "deg) translateY(-38px)";
+          compass.appendChild(dot);
+        });
+        const needle = document.createElement("span");
+        needle.className = "pano-tour__needle";
+        compass.appendChild(needle);
+        layer.appendChild(compass);
+
+        // --- кнопки переходов ---
+        const wrap = document.createElement("div");
+        wrap.className = "pano-tour__bar-inner";
+        wrap.setAttribute("role", "group");
+        wrap.setAttribute("aria-label", "Переходы между помещениями");
+        const roomName = document.createElement("div");
+        roomName.className = "pano-tour__where";
+        roomName.textContent = "Вы здесь: " + (tourRoom.title || "");
+        layer.appendChild(roomName);
+        links.forEach((link, i) => {
+          const room = roomById(link.to);
+          if (!room) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pano-tour__step" + (room.src ? "" : " pano-tour__step--off");
+          btn.dataset.to = link.to;
+          if (!room.src) btn.disabled = true;
+          btn.innerHTML =
+            '<span class="pano-tour__num">' + (i + 1) + '</span>' +
+            '<span class="pano-tour__step-name"></span>';
+          btn.querySelector(".pano-tour__step-name").textContent = link.label || room.title;
+          btn.setAttribute("aria-label", "Дверь " + (i + 1) + ": " + (link.label || room.title));
+          btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+            goToRoom(link.to, link);
+          });
+          // подсветка точки на компасе при наведении на кнопку
+          btn.addEventListener("mouseenter", function () {
+            const d = compass.querySelector('.pano-tour__dot[data-to="' + link.to + '"]');
+            if (d) d.classList.add("pano-tour__dot--on");
+          });
+          btn.addEventListener("mouseleave", function () {
+            const d = compass.querySelector('.pano-tour__dot[data-to="' + link.to + '"]');
+            if (d) d.classList.remove("pano-tour__dot--on");
+          });
+          wrap.appendChild(btn);
+        });
+        layer.appendChild(wrap);
+      }
+
+      // стрелка компаса следует за взглядом — единственное, что двигается
+      const needle = layer.querySelector(".pano-tour__needle");
+      if (needle) {
+        const deg = Number(((yaw * 180 / Math.PI) % 360 + 360) % 360).toFixed(1);
+        needle.style.transform = "rotate(" + (deg - 90).toFixed(1) + "deg)";
+      }
+      if (keepMark) layer.insertAdjacentElement("afterbegin", keepMark);
+    }
+
+    /* Плавный поворот к двери, затем смена панорамы и доворот в новой комнате. */
+    function goToRoom(roomId, link) {
+      if (tourBusy) return;
+      const room = roomById(roomId);
+      if (!room || !tourRoom) return;
+      // панорамы для этой комнаты ещё нет — переход не делаем
+      if (!room.src) return;
+      tourBusy = true;
+      updateHint(true);
+
+      // 1) доворачиваем текущий взгляд к двери
+      const targetYaw = link.yaw;
+      const targetPitch = link.pitch || 0;
+      const yaw0 = yaw, pitch0 = pitch;
+      let t0 = performance.now();
+      const TURN_MS = 420;
+      (function turnStep(now) {
+        const k = Math.min(1, (now - t0) / TURN_MS);
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; // easeInOutQuad
+        let dyaw = targetYaw - yaw0;
+        // берём кратчайший путь через шов сферы
+        while (dyaw > Math.PI) dyaw -= Math.PI * 2;
+        while (dyaw < -Math.PI) dyaw += Math.PI * 2;
+        yaw = yaw0 + dyaw * e;
+        pitch = pitch0 + (targetPitch - pitch0) * e;
+        renderHotspots();
+        if (k < 1) { requestAnimationFrame(turnStep); }
+        else { swapRoom(room); }
+      })(t0);
+
+      function swapRoom(room) {
+        tourRoom = room;
+        loadTexture(room.src);
+        // 2) в новой комнате смотрим назад, на ту же дверь
+        const backYaw = (link.backYaw !== undefined) ? link.backYaw : (link.yaw + Math.PI);
+        yaw = backYaw;
+        pitch = room.pitch || 0;
+        fov = 72;
+        // ждём текстуру и снимаем блокировку
+        const waitStart = performance.now();
+        (function waitTex() {
+          if (texReady) {
+            tourBusy = false;
+            renderHotspots();
+            return;
+          }
+          if (performance.now() - waitStart > 4000) { tourBusy = false; }
+          requestAnimationFrame(waitTex);
+        })();
+      }
+    }
+
+    function enterTour(roomId) {
+      if (!tour) return;
+      tourRoom = roomById(roomId) || roomById(tour.entry) || tour.rooms[0];
+      if (!tourRoom) return;
+      loadTexture(tourRoom.src);
+      yaw = tourRoom.yaw !== undefined ? tourRoom.yaw : 0.2;
+      pitch = tourRoom.pitch || 0;
+      fov = 72;
+      tourBusy = false;
+      renderHotspots();
+    }
+
+    function loadTour(cb) {
+      fetch(TOUR_URL)
+        .then(function (r) { if (!r.ok) throw new Error("tour.json: HTTP " + r.status); return r.json(); })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.rooms) || !data.rooms.length) { dbg("ОШИБКА: нет комнат"); return; }
+          tour = data;
+          tour.links.forEach(function (l) {
+            if (linksFrom(l.to).some((x) => x.to === l.from)) return;
+            tour.links.push({ from: l.to, to: l.from, label: "Назад", yaw: (l.yaw + Math.PI) % (Math.PI * 2), pitch: l.pitch || 0, backYaw: l.yaw });
+          });
+          if (typeof cb === "function") cb(data);
+        })
+        .catch(function (err) { dbg("ОШИБКА загрузки: " + err.message); });
+    }
+
+    /* Открывает тур. roomId задаёт стартовую комнату, по умолчанию — вход тура. */
+    function startTour(roomId) {
+      if (!tour) return;
+      active = true;
+      viewer.classList.add("open");
+      if (texture === null) texture = gl.createTexture();
+      updateHint(false);
+      setTimeout(function () { updateHint(true); }, 3600);
+      resize();
+      enterTour(roomId);
+      render();
+      document.body.style.overflow = "hidden";
+      canvas.focus();
+    }
+
+    /* ---- Калибровка дверей: клик по панораме → углы yaw/pitch ---- */
+    const calibBox = document.getElementById("panoCalib");
+    const calibOut = document.getElementById("panoCalibOut");
+
+    /* Какая комната сейчас на экране: из тура, иначе определяем по загруженной панораме */
+    function currentRoomTitle() {
+      if (tourRoom) return tourRoom.id;
+      const src = currentSrc || "";
+      const room = tour && tour.rooms.find((r) => (r.src || "").indexOf(src) >= 0 || src.indexOf(r.src || "\u0000") >= 0);
+      return room ? room.id : "panorama";
+    }
+
+    /* Обратная проекция: экранная точка (px,py) → углы сферы. */
+    function anglesFromScreen(px, py) {
+      const rect = canvas.getBoundingClientRect();
+      // px/py приходят в CSS-пикселях, поэтому aspect тоже берём из rect,
+      // иначе масштаб по вертикали съезжает и pitch схлопывается в 0
+      const aspect = rect.width / rect.height;
+      const ndcX = (px / rect.width) * 2 - 1;
+      const ndcY = 1 - (py / rect.height) * 2;
+      const f = 1.0 / Math.tan((fov * Math.PI) / 360.0);
+      const vx = (ndcX * aspect) / f;
+      const vy = ndcY / f;
+      const vz = -1;
+      const len = Math.hypot(vx, vy, vz) || 1;
+      const x = vx / len, y = vy / len, z = vz / len;
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const y1 = cp * y + sp * z;
+      const z1 = -sp * y + cp * z;
+      const x2 = cy * x - sy * z1;
+      const z2 = sy * x + cy * z1;
+      // на сфере lat = PI/2 - pitch, а y = cos(lat) = sin(pitch)
+      const pitchOut = Math.asin(Math.max(-1, Math.min(1, y1)));
+      const yawOut = Math.atan2(x2, -z2);
+      return { yaw: yawOut, pitch: pitchOut };
+    }
+
+    function onCalibClick(e) {
+      if (!calibBox || calibBox.hidden) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      if (px < 0 || py < 0 || px > rect.width || py > rect.height) return;
+      const a = anglesFromScreen(px, py);
+      const room = currentRoomTitle();
+      const snippet = room + ' "yaw": ' + a.yaw.toFixed(3) + ', "pitch": ' + a.pitch.toFixed(3);
+      if (calibOut) calibOut.textContent = snippet;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).catch(function () {});
+      }
+      const layer = ensureLayer();
+      const old = layer.querySelector(".pano-calib__mark");
+      if (old) old.remove();
+      const mark = document.createElement("div");
+      mark.className = "pano-calib__mark";
+      mark.style.transform = "translate(-50%, -50%) translate(" + px.toFixed(1) + "px," + py.toFixed(1) + "px)";
+      layer.appendChild(mark);
+    }
+
+    function enableCalibration(on) {
+      calibOn = on;
+      if (!calibBox) return;
+      calibBox.hidden = !on;
+      canvas.style.cursor = on ? "crosshair" : "";
+      if (on) canvas.addEventListener("click", onCalibClick, true);
+      else canvas.removeEventListener("click", onCalibClick, true);
+    }
+
+    const calibToggle = document.getElementById("panoCalibToggle");
+    if (calibToggle) {
+      calibToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        enableCalibration(!calibOn);
+        this.textContent = calibOn ? "Калибровка: вкл" : "Калибровка: выкл";
+      });
+    }
+
+    /* Панель переходов статична: её позиции не зависят от камеры.
+   Обновляется только стрелка компаса — это один transform, дёшево. */
+    const _render = render;
+    render = function () {
+      _render();
+      const needle = hotspotsLayer && hotspotsLayer.querySelector(".pano-tour__needle");
+      if (needle) {
+        const deg = ((yaw * 180 / Math.PI) % 360 + 360) % 360;
+        needle.style.transform = "rotate(" + (deg - 90).toFixed(1) + "deg)";
+      }
+    };
+
+    loadTour(function (data) {
+      // отдаём данные и обработчик входа вьюеру, чтобы карточка открывала тур
+      tourBridge.data = data;
+      tourBridge.start = startTour;
+      const grid = document.getElementById("panoGrid");
+      const built = buildCardsFromTour();
+      const toggle = document.getElementById("panoCalibToggle");
+      if (toggle) toggle.hidden = false;
+    });
+  })();
 })();

@@ -6,23 +6,26 @@
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<title>Услуги — Наталья Алексеева</title>
+<title>Услуги</title>
   <meta name="description" content="Услуги: 3D-визуализация интерьеров, подбор мебели и материалов, форматы работы.">
   <meta name="robots" content="index, follow">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css?v=20261018144304">
 </head>
 <body>
-<header class="header" id="top">
+<header class="header header--v2" id="top">
   <div class="container header__inner">
-    <a class="header__logo" href="/">Нат<span>·</span>Алекс</a>
+    <a class="brand" href="/">
+      <img class="brand__logo" src="./img/logo.png" width="1014" height="667" alt="М·Н — студия дизайна интерьеров">
+    </a>
     <nav class="header__nav">
-      <a href="/#about">Обо мне</a>
-      <a href="./services" class="active">Услуги</a>
+      <a href="./">Главная</a>
+      <a href="./about">О нас</a>
       <a href="./projects">Проекты</a>
+      <a href="./services" class="active">Услуги</a>
       <a href="./contacts">Контакты</a>
+      <a class="btn btn--solid header__cta" href="./contacts">Обсудить проект</a>
     </nav>
-    <a class="btn btn--ghost" href="https://vk.ru/natviz66" target="_blank" rel="noopener">Написать</a>
     <button class="header__burger" id="burger" aria-label="Меню">
       <span></span><span></span><span></span>
     </button>
@@ -31,21 +34,74 @@
 <main>
     <section class="services" id="services">
       <div class="container">
-        <p class="section__eyebrow">Услуги</p>
-        <h2 class="section__title">Чем могу быть полезна</h2>
-        <div class="services__grid">
-          <article class="card">
-            <h3>3D-визуализация интерьеров</h3>
-            <p>Реалистичные изображения жилых и коммерческих пространств — от эскиза до финального рендера.</p>
-          </article>
-          <article class="card">
-            <h3>Подбор решений</h3>
-            <p>Помогаю дизайнерам и заказчикам выбирать мебель, материалы и отделку под задачу и бюджет.</p>
-          </article>
-        </div>
+        <div class="tariffs tariffs--design">
+          <p class="section__eyebrow">Тарифы на услуги дизайна</p>
+          <div class="tariffs__grid tariffs__grid--quad">
+            <article class="plan">
+              <span class="plan__badge plan__badge--alt">бейдж</span>
+              <h3>Пакет «Полный»</h3>
+              <p class="plan__desc">Комплект решений — от планировки до готового интерьера.</p>
+              <p class="plan__suitable">Подходит для новостроек с черновой отделкой и капитального ремонта</p>
+              <p class="plan__label">В составе:</p>
+              <ul class="plan__list">
+                <li>Планировочное решение</li>
+                <li>Полный комплект необходимых чертежей</li>
+                <li>3D-визуализации</li>
+                <li>Комплектация для закупки</li>
+              </ul>
+              <p class="plan__note">Дополнительно — авторский надзор (сопровождение реализации проекта)</p>
+              <p class="plan__price">ЦЕНА_ПОЛНЫЙ</p>
+              <a class="btn btn--ghost" href="contacts">Выбрать формат</a>
+            </article>
 
+            <article class="plan">
+              <span class="plan__badge plan__badge--alt">бейдж</span>
+              <h3>Пакет «Концепция»</h3>
+              <p class="plan__desc">Идея и визуальный образ будущего интерьера.</p>
+              <p class="plan__suitable">Подходит, если техническую часть вы берёте на себя.</p>
+              <p class="plan__label">В составе:</p>
+              <ul class="plan__list">
+                <li>Планировка</li>
+                <li>3D-визуализации</li>
+              </ul>
+              <p class="plan__note">Без проектной документации и чертежей</p>
+              <p class="plan__price">ЦЕНА_КОНЦЕПЦИЯ</p>
+              <a class="btn btn--ghost" href="contacts">Выбрать формат</a>
+            </article>
+
+            <article class="plan">
+              <span class="plan__badge plan__badge--alt">бейдж</span>
+              <h3>Пакет «Проектирование»</h3>
+              <p class="plan__desc">Техническая основа для реализации интерьера.</p>
+              <p class="plan__suitable">Подходит, если стилистика уже определена, а проектирование нужно доверить специалисту.</p>
+              <p class="plan__label">В составе:</p>
+              <ul class="plan__list">
+                <li>Планировка</li>
+                <li>Чертежи без развёрток</li>
+              </ul>
+              <p class="plan__note">Без коллажей и 3D-визуализаций</p>
+              <p class="plan__price">ЦЕНА_ПРОЕКТИРОВАНИЕ</p>
+              <a class="btn btn--ghost" href="contacts">Выбрать формат</a>
+            </article>
+
+            <article class="plan">
+              <span class="plan__badge plan__badge--alt">бейдж</span>
+              <h3>Пакет «Экспресс»</h3>
+              <p class="plan__desc">Для быстрого обновления интерьера/редизайна, без полноценного дизайн-проекта.</p>
+              <p class="plan__label">В составе:</p>
+              <ul class="plan__list">
+                <li>Планировочное решение</li>
+                <li>Коллажи интерьера</li>
+                <li>Чертежи электрики</li>
+              </ul>
+              <p class="plan__price">ЦЕНА_ЭКСПРЕСС</p>
+              <a class="btn btn--ghost" href="contacts">Выбрать формат</a>
+            </article>
+          </div>
+
+        </div>
         <div class="tariffs">
-          <p class="section__eyebrow">Тарифы</p>
+          <p class="section__eyebrow">Тарифы на услуги 3D визуализации</p>
           <h3 class="tariffs__title">Работаю в трёх форматах — вы выбираете удобный уровень участия</h3>
           <div class="tariffs__grid">
             <article class="plan">
@@ -76,7 +132,7 @@
             </article>
 
             <article class="plan">
-              <span class="plan__badge plan__badge--alt">Точная реализация</span>
+              <span class="plan__badge plan__badge--alt">Точная реализация · только для дизайнеров</span>
               <h3>Пакет «По ТЗ»</h3>
               <p class="plan__desc">Точная реализация по готовому проекту</p>
               <p class="plan__label">Минимум для старта</p>
@@ -98,19 +154,14 @@
           </div>
 
 </div>
-      </div>
+</div>
     </section>
 </main>
   <footer class="footer">
     <div class="container footer__inner">
-      <span>Наталья Алексеева</span>
-      <div class="footer__messengers">
-        <span><a href="tel:+79046176661">8 904 617-66-61</a></span>
-        <span><a href="https://vk.ru/natviz66" target="_blank" rel="noopener">Я в ВК</a></span>
-        <span><a href="https://web.max.ru/" target="_blank" rel="noopener">MAX</a></span>
-      </div>
+      <span class="footer__copyright">&copy; 2025 М &middot; Н</span>
     </div>
   </footer>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261018144304"></script>
 </body>
 </html>

@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<title>Совместные проекты</title>
+  <meta name="description" content="Проекты и панорамы 360°: 3D-визуализации интерьеров по городам России.">
+  <meta name="robots" content="index, follow">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="header header--v2" id="top">
+  <div class="container header__inner">
+    <a class="brand" href="/">
+      <span class="brand__name">N&amp;M</span>
+    </a>
+    <nav class="header__nav">
+      <a href="./">Главная</a>
+      <a href="./about">О нас</a>
+      <a href="./projects" class="active">Проекты</a>
+      <a href="./services">Услуги</a>
+      <a href="./contacts">Контакты</a>
+      <a class="btn btn--solid header__cta" href="./contacts">Обсудить проект</a>
+    </nav>
+    <button class="header__burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main>
+                                    <section class="portfolio" id="portfolio">
+      <div class="container">
+<p class="section__eyebrow">Проекты</p>
+        <div class="project-group project-group--design">
+          <div class="portfolio__cards">
+            <a class="project-card" href="projects/proekt-skalistyy-utes-103-kvadrata-sankt-peterburg">
+              <div class="project-card__cover">
+                <img src="img/works/Мария Чернышова/Проект Скалистый утес, 103 квадрата, Санкт-Петербург/Обложка.jpg" alt="Проект Скалистый утес — обложка, 103 квадрата, Санкт-Петербург" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Проект Скалистый утес, 103 квадрата, Санкт-Петербург</h4>
+              </div>
+            </a>
+<a class="project-card" href="projects/proekt-italyanskaya-villa-102-kvadrata-sankt-peterburg">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-03.jpg" alt="Проект Итальянская вилла — 3D-визуализация спальни, 102 квадрата, Санкт-Петербург" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Проект Итальянская вилла, 102 квадрата, Санкт-Петербург</h4>
+              </div>
+            </a>
+            </a>
+                        <a class="project-card" href="projects/proekt-tihaya-roskosh-27-kvadratov-sankt-peterburg">
+              <div class="project-card__cover">
+                <img src="img/works/Мария Чернышова/Проект Тихая роскошь, 27 квадратов, Санкт-Петербург/1.0 Спальня.jpg" alt="Проект Тихая роскошь — 3D-визуализация спальни, 27 квадратов, Санкт-Петербург" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Проект Тихая роскошь, 27 квадратов, Санкт-Петербург</h4>
+              </div>
+            </a>
+          </div>
+            <div class="panoramas panoramas--in-group" id="panoramas">
+                <p class="section__eyebrow">Интерьеры в 360°</p>
+                <h2 class="section__title">Скалистый утес</h2>
+                <p class="section__lead">Осмотритесь внутри пространства: вращайте изображение мышью или пальцем, приближайте и отдаляйте.</p>
+                <div class="panoramas__grid" id="panoGrid"></div>
+              </div>
+        </div>
+</div>
+    </section>
+</main>
+<div class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Предыдущее изображение">&larr;</button>
+    <img id="lightboxImg" src="" alt="Увеличенная работа">
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Следующее изображение">&rarr;</button>
+  </div>
+
+  <div class="pano-viewer" id="panoViewer">
+    <button class="pano-viewer__close" id="panoViewerClose" aria-label="Закрыть панораму">&times;</button>
+    <button class="pano-viewer__reset" id="panoViewerReset" aria-label="Сбросить панораму">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7l3.3 3"/><path d="M3 4v5h5"/></svg>
+      Сброс
+    </button>
+    <div class="pano-viewer__hint" id="panoViewerHint"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M14 5l4-2 4 2M14 19l4 2 4-2M4 3l5 9M20 3l-5 9M4 21l5-9"/></svg>Вращайте и приближайте</div>
+    <canvas class="pano-viewer__canvas" id="panoCanvas"></canvas>
+  </div>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copyright">&copy; 2025 N&amp;M</span>
+    </div>
+  </footer>
+<script src="js/main.js"></script>
+</body>
+</html>
