@@ -6,17 +6,17 @@
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<title>Совместные проекты</title>
-  <meta name="description" content="Проекты и панорамы 360°: 3D-визуализации интерьеров по городам России.">
+<title>Проекты — УМЕСТНО</title>
+  <meta name="description" content="Проекты студии УМЕСТНО: совместные проекты, проекты дизайнера Марии Чернышовой и визуализатора Натальи Алексеевой.">
   <meta name="robots" content="index, follow">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css?v=20261015025150">
+  <link rel="stylesheet" href="./css/style.css?v=20261230192000">
 </head>
 <body>
 <header class="header header--v2" id="top">
   <div class="container header__inner">
     <a class="brand" href="/">
-      <img class="brand__logo" src="./img/logo.png" width="1014" height="667" alt="М·Н — студия дизайна интерьеров">
+      <img class="brand__logo" src="./img/logo.png" width="995" height="210" alt="УМЕСТНО — дизайн интерьера — студия Марии Чернышовой">
     </a>
     <nav class="header__nav">
       <a href="./">Главная</a>
@@ -31,12 +31,20 @@
     </button>
   </div>
 </header>
-<main>
-                                    <section class="portfolio" id="portfolio">
+<main class="projects-page">
+    <section class="portfolio projects-page__section projects-page__section--joint" id="portfolio">
       <div class="container">
-<p class="section__eyebrow">Проекты</p>
-        <div class="project-group project-group--design">
+        <h2 class="projects-page__title">совместные проекты</h2>
+<div class="project-group project-group--design">
           <div class="portfolio__cards">
+            <a class="project-card" href="projects/proekt-francuzskiy-sad-59-kvadratov-sankt-peterburg">
+              <div class="project-card__cover">
+                <img src="img/works/Мария Чернышова/Проект Французский сад, 59 квадратов. Санкт-Петербург/10.jpg" alt="Проект Французский сад — 3D-визуализация гостиной, 59 квадратов, Санкт-Петербург" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Проект Французский сад, 59 квадратов. Санкт-Петербург</h4>
+              </div>
+            </a>
             <a class="project-card" href="projects/proekt-skalistyy-utes-103-kvadrata-sankt-peterburg">
               <div class="project-card__cover">
                 <img src="img/works/Мария Чернышова/Проект Скалистый утес, 103 квадрата, Санкт-Петербург/Обложка.jpg" alt="Проект Скалистый утес — обложка, 103 квадрата, Санкт-Петербург" loading="lazy">
@@ -53,7 +61,6 @@
                 <h4 class="project-card__title">Проект Итальянская вилла, 102 квадрата, Санкт-Петербург</h4>
               </div>
             </a>
-            </a>
                         <a class="project-card" href="projects/proekt-tihaya-roskosh-27-kvadratov-sankt-peterburg">
               <div class="project-card__cover">
                 <img src="img/works/Мария Чернышова/Проект Тихая роскошь, 27 квадратов, Санкт-Петербург/1.0 Спальня.jpg" alt="Проект Тихая роскошь — 3D-визуализация спальни, 27 квадратов, Санкт-Петербург" loading="lazy">
@@ -64,15 +71,185 @@
             </a>
           </div>
             <div class="panoramas panoramas--in-group" id="panoramas">
-                <p class="section__eyebrow">Интерьеры в 360°</p>
-                <h2 class="section__title">Скалистый утес</h2>
-                <p class="section__lead">Осмотритесь внутри пространства: вращайте изображение мышью или пальцем, приближайте и отдаляйте.</p>
-                <div class="panoramas__grid" id="panoGrid"></div>
+                <p class="natalia-label">интерьеры в 360°</p>
+                <div class="panoramas__layout">
+                  <div class="panoramas__grid" id="panoGrid"></div>
+                  <p class="section__lead panoramas__lead">Осмотритесь внутри пространства: вращайте изображение мышью или пальцем, приближайте и отдаляйте.</p>
+                </div>
               </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="portfolio-divider portfolio-divider--section" aria-hidden="true"><span class="portfolio-divider__mark"></span></div>
+    </div>
+
+    <section class="portfolio projects-page__section projects-page__section--maria" id="maria-projects">
+      <div class="container">
+        <h2 class="projects-page__title">проекты дизайнера Марии Чернышовой</h2>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="portfolio-divider portfolio-divider--section" aria-hidden="true"><span class="portfolio-divider__mark"></span></div>
+    </div>
+
+    <section class="portfolio projects-page__section projects-page__section--natalia" id="natalia-projects">
+      <div class="container">
+        <h2 class="projects-page__title">проекты визуализатора Натальи Алексеевой</h2>
+        <div class="projects-page__overview">
+          <h2 class="natalia-label">портфолио в цифрах</h2>
+
+          <div class="stats__inner">
+            <div class="stats__item">
+              <span class="stats__number" id="statsProjects">0</span>
+              <span class="stats__label" id="statsProjectsLabel">проектов</span>
+            </div>
+            <div class="stats__item">
+              <span class="stats__number" id="statsCities">0</span>
+              <span class="stats__label" id="statsCitiesLabel">городов</span>
+            </div>
+            <div class="stats__item">
+              <span class="stats__number" id="statsArea">0</span>
+              <span class="stats__label">м² визуализировано</span>
+            </div>
+          </div>
+
+          <div class="natalia-skills">
+            <p class="natalia-label">чем могу быть полезна</p>
+            <div class="natalia-skills__grid">
+              <article class="natalia-skill">
+                <h3>3D-визуализация интерьеров</h3>
+                <p>Реалистичные изображения жилых и коммерческих пространств — от эскиза до финального рендера.</p>
+              </article>
+              <article class="natalia-skill">
+                <h3>Подбор решений</h3>
+                <p>Помогаю дизайнерам и заказчикам выбирать мебель, материалы и отделку под задачу и бюджет.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="projects-page__cards">
+<div class="project-group project-group--design project-group--three">
+          <div class="portfolio__cards">
+            <a class="project-card" href="projects/kseniya-lunkina-proekt-elegantnaya-garmoniya-85-kvadratov-bryansk">
+              <div class="project-card__cover">
+                <img src="img/works/Ксения Лункина/Проект Элегантная гармония 85 квадратов, г. Брянск/Обложка.jpg" alt="Проект Элегантная гармония — обложка, 85 квадратов, Брянск" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">
+                  <span class="project-card__designer">Ксения Лункина</span>Проект Элегантная гармония, 85 квадратов, Брянск</h4>
+              </div>
+            </a>
+
+            <a class="project-card" href="projects/kseniya-fadeeva-proekt-myagkiy-ritm-40-kvadratov-moskva">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-06.jpg" alt="Проект Мягкий Ритм — 3D-визуализация кухни, 40 квадратов, Москва" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">
+                  <span class="project-card__designer">Ксения Фадеева</span>Проект Мягкий Ритм, 40 квадратов, Москва</h4>
+              </div>
+            </a>
+
+            <a class="project-card" href="projects/kseniya-muraveva-proekt-tihiy-polden-71-kvadratov-ekaterinburg">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-02.jpg" alt="Проект Тихий полдень — 3D-визуализация спальни, 71 квадратов, Екатеринбург" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">
+                  <span class="project-card__designer">Ксения Муравьева</span>Проект Тихий полдень, 71 квадратов, Екатеринбург</h4>
+              </div>
+            </a>
+
+            <a class="project-card" href="projects/nachinayuschiy-dizayner-monohrom-v-golubyh-tonah-32-kvadrata">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-08.jpg" alt="Монохром в голубых тонах — 3D-визуализация интерьера, 32 квадрата" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">
+                  <span class="project-card__designer">Начинающий дизайнер</span>Монохром в голубых тонах, 32 квадрата</h4>
+              </div>
+            </a>
+            <a class="project-card" href="projects/elena-fedorcova-proekt-kuhnya-12-kvadratov">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-01.jpg" alt="Проект Кухня — 3D-визуализация интерьера кухни, 12 квадратов" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">
+                  <span class="project-card__designer">Елена Федорцова</span>Проект Кухня, 12 квадратов</h4>
+              </div>
+            </a>
+
+          </div>
+        
+            <div class="portfolio-divider portfolio-divider--plain" aria-hidden="true"></div><div class="project-group project-group--muted">
+          <div class="portfolio__cards">
+            <a class="project-card" href="projects/atmosfera-ii">
+              <div class="project-card__cover">
+                <img src="img/works/Атмосфера ИИ/2.jpg" alt="Атмосфера ИИ — рендер кадра" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Атмосфера ИИ</h4>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="portfolio-divider portfolio-divider--plain" aria-hidden="true"></div>
+<div class="project-group project-group--muted">
+          <h3 class="project-group__title">Предметная визуализация</h3>
+          <p class="project-group__note">Небольшие сцены и отдельные интерьеры</p>
+          <div class="portfolio__cards">
+            <a class="project-card" href="projects/resepshn-salon-krasoty">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-09.jpg" alt="Ресепшн салон красоты — предметная визуализация интерьера" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Ресепшн салон красоты</h4>
+              </div>
+            </a>
+            <a class="project-card" href="projects/kuhonnyy-garnitur">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-11.jpg" alt="Кухонный гарнитур — предметная 3D-визуализация" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Кухонный гарнитур</h4>
+              </div>
+            </a>
+            <a class="project-card" href="projects/zona-dlya-tv">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-13.jpg" alt="Зона для ТВ — предметная 3D-визуализация" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Зона для ТВ</h4>
+              </div>
+            </a>
+            <a class="project-card" href="projects/predmetnye-sceny">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-14.jpg" alt="Предметные сцены — предметная 3D-визуализация" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Предметные сцены</h4>
+              </div>
+            </a>
+            <a class="project-card" href="projects/hudozhestvennaya-vizualizaciya">
+              <div class="project-card__cover">
+                <img src="img/covers/cover-15.jpg" alt="Художественная визуализация интерьера" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h4 class="project-card__title">Художественная визуализация</h4>
+              </div>
+            </a>
+          </div>
         </div>
 </div>
+        </div>
+      </div>
     </section>
 </main>
+<script type="application/json" id="mapData">
+[{"title":"Проект Французский сад, 59 квадратов. Санкт-Петербург","href":"projects/proekt-francuzskiy-sad-59-kvadratov-sankt-peterburg","img":"img/works/Мария Чернышова/Проект Французский сад, 59 квадратов. Санкт-Петербург/10.jpg"},{"title":"Проект Скалистый утес, 103 квадрата, Санкт-Петербург","href":"projects/proekt-skalistyy-utes-103-kvadrata-sankt-peterburg","img":"img/works/Мария Чернышова/Проект Скалистый утес, 103 квадрата, Санкт-Петербург/Обложка.jpg"},{"title":"Проект Итальянская вилла, 102 квадрата, Санкт-Петербург","href":"projects/proekt-italyanskaya-villa-102-kvadrata-sankt-peterburg","img":"img/covers/cover-03.jpg"},{"title":"Проект Тихая роскошь, 27 квадратов, Санкт-Петербург","href":"projects/proekt-tihaya-roskosh-27-kvadratov-sankt-peterburg","img":"img/works/Мария Чернышова/Проект Тихая роскошь, 27 квадратов, Санкт-Петербург/1.0 Спальня.jpg"},{"title":"Ксения Лункина Проект Элегантная гармония, 85 квадратов, Брянск","href":"projects/kseniya-lunkina-proekt-elegantnaya-garmoniya-85-kvadratov-bryansk","img":"img/works/Ксения Лункина/Проект Элегантная гармония 85 квадратов, г. Брянск/Обложка.jpg"},{"title":"Ксения Фадеева Проект Мягкий Ритм, 40 квадратов, Москва","href":"projects/kseniya-fadeeva-proekt-myagkiy-ritm-40-kvadratov-moskva","img":"img/covers/cover-06.jpg"},{"title":"Ксения Муравьева Проект Тихий полдень, 71 квадратов, Екатеринбург","href":"projects/kseniya-muraveva-proekt-tihiy-polden-71-kvadratov-ekaterinburg","img":"img/covers/cover-02.jpg"},{"title":"Начинающий дизайнер Монохром в голубых тонах, 32 квадрата","href":"projects/nachinayuschiy-dizayner-monohrom-v-golubyh-tonah-32-kvadrata","img":"img/covers/cover-08.jpg"},{"title":"Елена Федорцова Проект Кухня, 12 квадратов","href":"projects/elena-fedorcova-proekt-kuhnya-12-kvadratov","img":"img/covers/cover-01.jpg"},{"title":"Атмосфера ИИ","href":"projects/atmosfera-ii","img":"img/works/Атмосфера ИИ/2.jpg"},{"title":"Ресепшн салон красоты","href":"projects/resepshn-salon-krasoty","img":"img/covers/cover-09.jpg"},{"title":"Кухонный гарнитур","href":"projects/kuhonnyy-garnitur","img":"img/covers/cover-11.jpg"},{"title":"Зона для ТВ","href":"projects/zona-dlya-tv","img":"img/covers/cover-13.jpg"},{"title":"Предметные сцены","href":"projects/predmetnye-sceny","img":"img/covers/cover-14.jpg"},{"title":"Художественная визуализация","href":"projects/hudozhestvennaya-vizualizaciya","img":"img/covers/cover-15.jpg"}]
+</script>
 <div class="lightbox" id="lightbox">
     <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">&times;</button>
     <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Предыдущее изображение">&larr;</button>
@@ -96,9 +273,9 @@
   </div>
   <footer class="footer">
     <div class="container footer__inner">
-      <span class="footer__copyright">&copy; 2025 М &middot; Н</span>
+      <span class="footer__copyright">&copy; 2025 уМестНо</span>
     </div>
   </footer>
-<script src="js/main.js?v=20261015025150"></script>
+<script src="js/main.js?v=20261018144304"></script>
 </body>
 </html>
