@@ -3375,13 +3375,20 @@ a.project-card { display: block; text-decoration: none; color: inherit; }
     padding: clamp(40px, 6.5vh, 84px) 0 clamp(52px, 7.5vh, 96px);
   }
 
+  /* На планшете и телефоне контент и фото идут в обычном потоке друг под другом */
   .hero--v2 .hero__inner {
+    position: relative;
+    inset: auto;
+    display: grid;
     grid-template-columns: 1fr;
     gap: 44px;
+    width: min(1600px, 100% - clamp(20px, 8vw, 176px));
+    margin: 0 auto;
   }
 
   .hero--v2 .hero__content {
     max-width: 660px;
+    margin-left: 0;
   }
 
   .hero--v2 .hero__composition {
@@ -3392,8 +3399,10 @@ a.project-card { display: block; text-decoration: none; color: inherit; }
     left: auto;
     width: 100%;
     height: auto;
-    max-width: 440px;
+    max-width: 520px;
     aspect-ratio: auto;
+    transform: none;
+    margin: 0 auto;
   }
 
   .hero--v2 .hero__media,
@@ -3403,7 +3412,9 @@ a.project-card { display: block; text-decoration: none; color: inherit; }
 
   .hero--v2 .hero__media img {
     height: auto;
-    object-fit: none;
+    object-fit: contain;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
