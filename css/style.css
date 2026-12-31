@@ -1322,12 +1322,7 @@ span.about__person-portfolio svg {
 }
 
 .projects-page__overview .stats__inner {
-  padding: 0 0 48px;
-}
-
-.natalia-skills {
-  padding-top: 44px;
-  border-top: 1px solid var(--border);
+  padding: 0 0 30px;
 }
 
 .natalia-label {
@@ -1391,10 +1386,6 @@ span.about__person-portfolio svg {
   text-align: center;
 }
 
-.natalia-skill + .natalia-skill {
-  border-left: 1px solid var(--border);
-}
-
 .natalia-skill h3 {
   font-family: var(--font-serif);
   font-size: 22px;
@@ -1440,7 +1431,7 @@ span.about__person-portfolio svg {
   }
 
   .projects-page__overview .stats__inner {
-    padding: 0 0 36px;
+    padding: 0 0 24px;
     gap: 12px;
     flex-wrap: nowrap;
   }
@@ -1460,10 +1451,6 @@ span.about__person-portfolio svg {
     letter-spacing: 0.03em;
   }
 
-  .natalia-skills {
-    padding-top: 36px;
-  }
-
   .natalia-label {
     margin-bottom: 26px;
   }
@@ -1475,12 +1462,6 @@ span.about__person-portfolio svg {
 
   .natalia-skill {
     padding: 0 4px;
-  }
-
-  .natalia-skill + .natalia-skill {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-    padding-top: 28px;
   }
 
   .projects-page__cards {
