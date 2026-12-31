@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" fill="none">
+  <defs>
+    <radialGradient id="a-green" cx="44%" cy="38%" r="64%">
+      <stop offset="0" stop-color="#E4EAAE" stop-opacity="0.8"/>
+      <stop offset="0.34" stop-color="#BDD174" stop-opacity="0.86"/>
+      <stop offset="0.72" stop-color="#92AD45" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#708B33" stop-opacity="0.58"/>
+    </radialGradient>
+    <filter id="a-f-green" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.011" numOctaves="4" seed="21" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="175" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="2.1" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="2" seed="5" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.38 0.38 0 0 -0.24" result="g"/>
+      <feComposite in="g" in2="soft" operator="in" result="gi"/>
+      <feBlend in="gi" in2="soft" mode="multiply"/>
+    </filter>
+    <filter id="a-bleed" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.01" numOctaves="3" seed="8" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="120" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="16"/>
+    </filter>
+    <filter id="a-drops" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="3" seed="63" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="34" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="0.7"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#a-bleed)" opacity="0.38">
+    <ellipse cx="330" cy="305" rx="310" ry="235" fill="#A9BF5C"/>
+  </g>
+
+  <g filter="url(#a-f-green)" opacity="0.9">
+    <ellipse cx="335" cy="300" rx="250" ry="190" transform="rotate(-11 335 300)" fill="url(#a-green)"/>
+    <ellipse cx="420" cy="235" rx="148" ry="108" transform="rotate(12 420 235)" fill="#D7E199" opacity="0.5"/>
+    <ellipse cx="270" cy="362" rx="125" ry="92" transform="rotate(-18 270 362)" fill="#7C9938" opacity="0.42"/>
+    <ellipse cx="365" cy="315" rx="176" ry="128" fill="none" stroke="#6B8730" stroke-width="6" opacity="0.22"/>
+  </g>
+
+  <g filter="url(#a-drops)">
+    <circle cx="116" cy="770" r="16" fill="#92AD45" opacity="0.5"/>
+    <circle cx="82" cy="805" r="9" fill="#A9BF5C" opacity="0.44"/>
+  </g>
+</svg>

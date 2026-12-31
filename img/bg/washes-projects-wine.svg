@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" fill="none">
+  <defs>
+    <radialGradient id="p-wine" cx="45%" cy="40%" r="63%">
+      <stop offset="0" stop-color="#F4CED9" stop-opacity="0.8"/>
+      <stop offset="0.36" stop-color="#E092AA" stop-opacity="0.84"/>
+      <stop offset="0.72" stop-color="#BE607F" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#963B5B" stop-opacity="0.56"/>
+    </radialGradient>
+    <filter id="p-f-wine" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.015" numOctaves="4" seed="41" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="120" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="1.6" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="18" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.28 0.24 0 0 -0.16" result="g"/>
+      <feComposite in="g" in2="soft" operator="in" result="gi"/>
+      <feBlend in="gi" in2="soft" mode="multiply"/>
+    </filter>
+    <filter id="p-drops" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.024" numOctaves="3" seed="67" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="26" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="0.5"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#p-f-wine)" opacity="0.74">
+    <ellipse cx="285" cy="356" rx="78" ry="54" transform="rotate(-8 285 356)" fill="url(#p-wine)"/>
+    <ellipse cx="305" cy="344" rx="42" ry="28" fill="#F4D2DC" opacity="0.48"/>
+  </g>
+
+  <g filter="url(#p-drops)">
+    <circle cx="372" cy="384" r="10" fill="#BC5E7C" opacity="0.48"/>
+    <circle cx="398" cy="404" r="6" fill="#D587A0" opacity="0.42"/>
+  </g>
+</svg>

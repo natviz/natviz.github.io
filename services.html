@@ -10,7 +10,7 @@
   <meta name="description" content="Услуги: 3D-визуализация интерьеров, подбор мебели и материалов, форматы работы.">
   <meta name="robots" content="index, follow">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css?v=20261018144304">
+  <link rel="stylesheet" href="./css/style.css?v=20261231195305">
 </head>
 <body>
 <header class="header header--v2" id="top">
@@ -33,18 +33,24 @@
 </header>
 <main>
     <section class="services" id="services">
+      <div class="wash-layers wash-layers--services" aria-hidden="true">
+        <span class="wash-layers__item wash-layers__item--green"></span>
+        <span class="wash-layers__item wash-layers__item--orange"></span>
+        <span class="wash-layers__item wash-layers__item--wine"></span>
+        <span class="wash-layers__item wash-layers__item--plum"></span>
+      </div>
       <div class="container">
         <div class="tariffs tariffs--design">
           <p class="section__eyebrow">Тарифы на услуги дизайна</p>
           <div class="tariffs__grid tariffs__grid--quad">
             <article class="plan">
-              <span class="plan__badge plan__badge--alt">бейдж</span>
+              <span class="plan__badge plan__badge--alt">максимум</span>
               <h3>Пакет «Полный»</h3>
               <p class="plan__desc">Комплект решений — от планировки до готового интерьера.</p>
               <p class="plan__suitable">Подходит для новостроек с черновой отделкой и капитального ремонта</p>
               <p class="plan__label">В составе:</p>
               <ul class="plan__list">
-                <li>Планировочное решение</li>
+                <li>Планировочное решение в 2D и 3D виде</li>
                 <li>Полный комплект необходимых чертежей</li>
                 <li>3D-визуализации</li>
                 <li>Комплектация для закупки</li>
@@ -55,13 +61,13 @@
             </article>
 
             <article class="plan">
-              <span class="plan__badge plan__badge--alt">бейдж</span>
+              <span class="plan__badge plan__badge--alt">визуал</span>
               <h3>Пакет «Концепция»</h3>
               <p class="plan__desc">Идея и визуальный образ будущего интерьера.</p>
               <p class="plan__suitable">Подходит, если техническую часть вы берёте на себя.</p>
               <p class="plan__label">В составе:</p>
               <ul class="plan__list">
-                <li>Планировка</li>
+                <li>Планировочное решение в 2D и 3D виде</li>
                 <li>3D-визуализации</li>
               </ul>
               <p class="plan__note">Без проектной документации и чертежей</p>
@@ -70,29 +76,30 @@
             </article>
 
             <article class="plan">
-              <span class="plan__badge plan__badge--alt">бейдж</span>
-              <h3>Пакет «Проектирование»</h3>
+              <span class="plan__badge plan__badge--alt">чертежи</span>
+              <h3>Пакет «Технический»</h3>
               <p class="plan__desc">Техническая основа для реализации интерьера.</p>
               <p class="plan__suitable">Подходит, если стилистика уже определена, а проектирование нужно доверить специалисту.</p>
               <p class="plan__label">В составе:</p>
               <ul class="plan__list">
-                <li>Планировка</li>
+                <li>Планировочное решение в 2D и 3D виде</li>
                 <li>Чертежи без развёрток</li>
               </ul>
               <p class="plan__note">Без коллажей и 3D-визуализаций</p>
-              <p class="plan__price">ЦЕНА_ПРОЕКТИРОВАНИЕ</p>
+              <p class="plan__price">ЦЕНА_ТЕХНИЧЕСКИЙ</p>
               <a class="btn btn--ghost" href="contacts">Выбрать формат</a>
             </article>
 
             <article class="plan">
-              <span class="plan__badge plan__badge--alt">бейдж</span>
+              <span class="plan__badge plan__badge--alt">база</span>
               <h3>Пакет «Экспресс»</h3>
               <p class="plan__desc">Для быстрого обновления интерьера/редизайна, без полноценного дизайн-проекта.</p>
               <p class="plan__label">В составе:</p>
               <ul class="plan__list">
-                <li>Планировочное решение</li>
+                <li>Планировочное решение в 2D и 3D виде</li>
                 <li>Коллажи интерьера</li>
                 <li>Чертежи электрики</li>
+                <li>Ведомость для закупки</li>
               </ul>
               <p class="plan__price">ЦЕНА_ЭКСПРЕСС</p>
               <a class="btn btn--ghost" href="contacts">Выбрать формат</a>
@@ -100,61 +107,7 @@
           </div>
 
         </div>
-        <div class="tariffs">
-          <p class="section__eyebrow">Тарифы на услуги 3D визуализации</p>
-          <h3 class="tariffs__title">Работаю в трёх форматах — вы выбираете удобный уровень участия</h3>
-          <div class="tariffs__grid">
-            <article class="plan">
-              <span class="plan__badge plan__badge--alt">Концепты и поиск</span>
-              <h3>Пакет «Фристайл»</h3>
-              <p class="plan__desc">Подходит для концептов и поиска решений</p>
-              <p class="plan__label">Минимум для старта</p>
-              <ul class="plan__list">
-                <li>Планировка с размерами</li>
-                <li>Высота потолков</li>
-              </ul>
-              <p class="plan__price">от 1 200 до 1 500 ₽/м²</p>
-              <a class="btn btn--ghost" href="contacts">Выбрать формат</a>
-            </article>
-
-            <article class="plan plan--popular">
-              <span class="plan__badge">Популярный</span>
-              <h3>Пакет «Тандем»</h3>
-              <p class="plan__desc">Совместная работа с частичным ТЗ</p>
-              <p class="plan__label">Минимум для старта</p>
-              <ul class="plan__list">
-                <li>Планировка с размерами</li>
-                <li>Высота потолков</li>
-                <li>Референсы по стилю, настроению и предметам — работа без чертежей</li>
-              </ul>
-              <p class="plan__price">от 900 до 1 100 ₽/м²</p>
-              <a class="btn btn--ghost" href="contacts">Выбрать формат</a>
-            </article>
-
-            <article class="plan">
-              <span class="plan__badge plan__badge--alt">Точная реализация · только для дизайнеров</span>
-              <h3>Пакет «По ТЗ»</h3>
-              <p class="plan__desc">Точная реализация по готовому проекту</p>
-              <p class="plan__label">Минимум для старта</p>
-              <ul class="plan__list">
-                <li>Планировка с размерами</li>
-                <li>Высота потолков</li>
-                <li>Подробное ТЗ со ссылками на реальные товары</li>
-                <li>Коллажи / развёртки</li>
-              </ul>
-              <p class="plan__price">от 600 до 800 ₽/м²</p>
-              <a class="btn btn--ghost" href="contacts">Выбрать формат</a>
-            </article>
-          </div>
-
-          <div class="tariffs__notes">
-            <p>✔ Финальная стоимость зависит от задачи и объёма</p>
-            <p>✔ Помогу подобрать формат под проект</p>
-            <p>📩 Напишите в личные сообщения для расчёта</p>
-          </div>
-
-</div>
-</div>
+      </div>
     </section>
 </main>
   <footer class="footer">

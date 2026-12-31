@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1420" width="1440" height="1420" fill="none">
+  <defs>
+    <radialGradient id="s-orange" cx="46%" cy="40%" r="62%">
+      <stop offset="0" stop-color="#FDE6AE" stop-opacity="0.8"/>
+      <stop offset="0.36" stop-color="#FAC468" stop-opacity="0.86"/>
+      <stop offset="0.72" stop-color="#F39C36" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#DF7C1D" stop-opacity="0.58"/>
+    </radialGradient>
+    <filter id="s-f-orange" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.007" numOctaves="4" seed="33" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="175" xChannelSelector="G" yChannelSelector="R" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="2.1" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.66" numOctaves="2" seed="12" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.28 0.26 0 0 -0.16" result="g"/>
+      <feComposite in="g" in2="soft" operator="in" result="gi"/>
+      <feBlend in="gi" in2="soft" mode="multiply"/>
+    </filter>
+    <filter id="s-bleed" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.01" numOctaves="3" seed="5" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="130" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="18"/>
+    </filter>
+    <filter id="s-drops" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="3" seed="71" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="32" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="0.6"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#s-bleed)" opacity="0.34">
+    <ellipse cx="1270" cy="185" rx="380" ry="265" fill="#F3AC50"/>
+    <ellipse cx="245" cy="1370" rx="300" ry="165" fill="#F3AC50"/>
+  </g>
+
+  <g filter="url(#s-f-orange)" opacity="0.9">
+    <ellipse cx="1270" cy="180" rx="338" ry="235" transform="rotate(8 1270 180)" fill="url(#s-orange)"/>
+    <ellipse cx="1195" cy="112" rx="170" ry="112" transform="rotate(-14 1195 112)" fill="#FDE8B8" opacity="0.54"/>
+    <ellipse cx="1360" cy="235" rx="145" ry="98" transform="rotate(18 1360 235)" fill="#EA8A28" opacity="0.43"/>
+    <ellipse cx="1270" cy="180" rx="270" ry="180" transform="rotate(8 1270 180)" fill="none" stroke="#DA781D" stroke-width="6" opacity="0.2"/>
+  </g>
+
+  <g filter="url(#s-f-orange)" opacity="0.88">
+    <ellipse cx="245" cy="1385" rx="268" ry="152" transform="rotate(-5 245 1385)" fill="url(#s-orange)"/>
+    <ellipse cx="185" cy="1342" rx="130" ry="78" transform="rotate(-14 185 1342)" fill="#FDE8B8" opacity="0.5"/>
+    <ellipse cx="330" cy="1412" rx="110" ry="68" transform="rotate(12 330 1412)" fill="#EA8A28" opacity="0.4"/>
+  </g>
+
+  <g filter="url(#s-f-orange)" opacity="0.85">
+    <ellipse cx="1368" cy="470" rx="45" ry="86" transform="rotate(-4 1368 470)" fill="url(#s-orange)"/>
+    <ellipse cx="1392" cy="600" rx="24" ry="58" transform="rotate(5 1392 600)" fill="#F2A444" opacity="0.75"/>
+    <ellipse cx="760" cy="1352" rx="86" ry="56" transform="rotate(6 760 1352)" fill="url(#s-orange)"/>
+  </g>
+
+  <g filter="url(#s-drops)">
+    <circle cx="1340" cy="545" r="18" fill="#EE9837" opacity="0.58"/>
+    <circle cx="1378" cy="680" r="12" fill="#F1A64A" opacity="0.52"/>
+    <circle cx="1358" cy="720" r="7" fill="#EE9837" opacity="0.46"/>
+    <circle cx="1328" cy="594" r="6" fill="#F3AE52" opacity="0.46"/>
+    <circle cx="512" cy="1332" r="14" fill="#EE9837" opacity="0.5"/>
+    <circle cx="470" cy="1368" r="8" fill="#F1A64A" opacity="0.44"/>
+    <circle cx="610" cy="54" r="8" fill="#F2A444" opacity="0.48"/>
+    <circle cx="790" cy="54" r="6" fill="#EE9837" opacity="0.44"/>
+  </g>
+</svg>
