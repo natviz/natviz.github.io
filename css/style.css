@@ -1085,6 +1085,63 @@ span.about__person-portfolio svg {
   align-self: flex-start;
 }
 
+/* Контакты под тарифом на странице прайса 3D-визуализации: обычный текст, не кнопка */
+.plan__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.plan__contact-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 4px;
+}
+
+.plan__contact-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.plan__contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 6px;
+}
+
+.plan__contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent-deep);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.plan__contact-link:hover {
+  color: var(--text);
+}
+
+.plan__contact-icon {
+  flex: 0 0 auto;
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.plan__contact-link--max .plan__contact-icon {
+  width: 17px;
+  height: 17px;
+}
+
 .tariffs__notes {
   display: flex;
   flex-wrap: wrap;
