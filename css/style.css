@@ -3447,3 +3447,341 @@ a.project-card { display: block; text-decoration: none; color: inherit; }
     font-size: 25px;
   }
 }
+
+/* ===== Страница политики обработки персональных данных ===== */
+.legal {
+  padding: 72px 0 96px;
+}
+
+.legal__inner {
+  max-width: 920px;
+}
+
+.legal .section__eyebrow {
+  margin-bottom: 16px;
+}
+
+.legal__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.legal__meta {
+  margin-bottom: 40px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.legal__content {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #3D372F;
+}
+
+.legal__content h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(21px, 1.8vw, 26px);
+  line-height: 1.25;
+  margin: 38px 0 14px;
+  color: var(--text);
+}
+
+.legal__content h2:first-child {
+  margin-top: 0;
+}
+
+.legal__content p + p {
+  margin-top: 10px;
+}
+
+.legal__content ul {
+  margin: 10px 0 0;
+  padding-left: 22px;
+}
+
+.legal__content li + li {
+  margin-top: 6px;
+}
+
+.legal__content a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.legal__content a:hover {
+  color: var(--text);
+}
+
+.legal__content p.legal__note {
+  margin-top: 40px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: #4A443A;
+}
+
+@media (max-width: 640px) {
+  .legal {
+    padding: 48px 0 64px;
+  }
+
+  .legal__meta {
+    margin-bottom: 28px;
+  }
+
+  .legal__content {
+    font-size: 15px;
+  }
+
+  .legal__content h2 {
+    margin-top: 30px;
+  }
+}
+
+/* ===== Окно анкеты «Обсудим проект» ===== */
+body.lead-modal-open {
+  overflow: hidden;
+}
+
+.lead-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(31, 27, 22, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  overscroll-behavior: contain;
+}
+
+.lead-modal[hidden] {
+  display: none;
+}
+
+.lead-modal__backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.lead-modal__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 100%);
+  height: min(900px, calc(100vh - 48px));
+  height: min(900px, calc(100dvh - 48px));
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.42);
+  animation: lead-modal-in 0.24s ease both;
+}
+
+@keyframes lead-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lead-modal__head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px 16px 28px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.lead-modal__eyebrow {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lead-modal__title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.lead-modal__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.lead-modal__close:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.lead-modal__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lead-modal__body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #fff;
+}
+
+.lead-modal__frame {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.lead-modal__loader {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--text-muted);
+  background: #fff;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.lead-modal__loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lead-modal__spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: lead-modal-spin 0.8s linear infinite;
+}
+
+@keyframes lead-modal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lead-modal__foot {
+  flex: 0 0 auto;
+  padding: 9px 24px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.lead-modal__foot p {
+  margin: 0;
+}
+
+.lead-modal__foot p + p {
+  margin-top: 3px;
+}
+
+.lead-modal__fallback {
+  font-size: 11.5px;
+}
+
+.lead-modal__foot a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lead-modal__foot a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .lead-modal {
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+  }
+
+  .lead-modal__dialog {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .lead-modal__head {
+    padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 10px calc(18px + env(safe-area-inset-left));
+  }
+
+  .lead-modal__eyebrow {
+    font-size: 10px;
+    margin-bottom: 1px;
+  }
+
+  .lead-modal__title {
+    font-size: 21px;
+  }
+
+  .lead-modal__close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lead-modal__foot {
+    padding: 8px calc(14px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+    font-size: 11.5px;
+  }
+}

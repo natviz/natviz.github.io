@@ -1735,3 +1735,73 @@ setMapData();
     });
   })();
 })();
+
+/* Анкета «Обсудим проект»: всплывающее окно с формой Яндекс Форм */
+(() => {
+  const modal = document.getElementById("leadModal");
+  if (!modal) return;
+
+  const frame = modal.querySelector(".lead-modal__frame");
+  const loader = modal.querySelector(".lead-modal__loader");
+  const loaderText = modal.querySelector(".lead-modal__loader-text");
+  const closeBtn = modal.querySelector(".lead-modal__close");
+  const body = document.body;
+  let lastFocus = null;
+  let loaderTimer = null;
+
+  function openLeadModal(trigger) {
+    lastFocus = trigger || document.activeElement;
+
+    if (frame) {
+      const src = frame.getAttribute("data-src");
+      if (src && !frame.getAttribute("src")) {
+        frame.addEventListener("load", () => {
+          if (loader) loader.classList.add("is-hidden");
+        }, { once: true });
+        frame.setAttribute("src", src);
+        window.clearTimeout(loaderTimer);
+        loaderTimer = window.setTimeout(() => {
+          if (loader && !loader.classList.contains("is-hidden") && loaderText) {
+            loaderText.textContent = "Анкета загружается дольше обычного — можно открыть её в новой вкладке.";
+          }
+        }, 12000);
+      } else if (loader) {
+        loader.classList.add("is-hidden");
+      }
+    }
+
+    modal.hidden = false;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    body.classList.add("lead-modal-open");
+    body.style.paddingRight = scrollbar > 0 ? scrollbar + "px" : "";
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function closeLeadModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    body.classList.remove("lead-modal-open");
+    body.style.paddingRight = "";
+    window.clearTimeout(loaderTimer);
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus({ preventScroll: true });
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest(".header__cta");
+    if (trigger) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openLeadModal(trigger);
+      return;
+    }
+    if (!modal.hidden && (e.target === modal || e.target.closest("[data-lead-close]"))) {
+      closeLeadModal();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeLeadModal();
+  });
+})();
